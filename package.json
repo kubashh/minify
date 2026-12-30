@@ -1,0 +1,19 @@
+{
+  "name": "@kubashh/minify",
+  "version": "0.2.0",
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "build": "bun scripts.ts build"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "terser": "^5.51.4",
+    "typescript": "^7.1.2"
+  },
+  "prettier": {
+    "printWidth": 108
+  }
+}
