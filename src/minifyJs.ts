@@ -3,7 +3,7 @@
 import { minify, MinifyOptions } from "terser";
 import { MinifyJsOptions } from "..";
 
-export async function minifyJs(code: string, options: MinifyJsOptions): Promise<string> {
+export async function minifyJs(code: string, options?: MinifyJsOptions): Promise<string> {
   code = removeReactDevtoolsThings(code);
 
   // minify with terser. this is another optimalization (first was bun)
@@ -16,7 +16,7 @@ export async function minifyJs(code: string, options: MinifyJsOptions): Promise<
       toplevel: true,
 
       // remove debugging code
-      drop_console: options.dropConsole,
+      drop_console: options?.dropConsole ?? true,
       drop_debugger: true,
 
       // more aggressive transformations
@@ -30,9 +30,9 @@ export async function minifyJs(code: string, options: MinifyJsOptions): Promise<
       reduce_funcs: true,
       reduce_vars: true,
       collapse_vars: true,
-      inline: options.inline ? 3 : false,
+      inline: (options?.inline ?? true) ? 3 : false,
     },
-    mangle: options.api.length === 0 ? true : { reserved: options.api },
+    mangle: !options || options.api.length === 0 ? true : { reserved: options.api },
     format: {
       comments: false,
     },

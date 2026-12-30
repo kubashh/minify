@@ -1,15 +1,19 @@
 // this files minifies html that includes:
 // - remove empty scripts
 // - remove comments
-// - remove crossorifin argument
+// - remove crossorifin argument // default: false
 // - minify syntax
 
-export function minifyHtml(html: string): string {
+import { MinifyHtmlOptions } from "..";
+
+export function minifyHtml(html: string, options?: MinifyHtmlOptions): string {
   // bun makes empty script tag and left comments, so it can be removed to reduce the size of the output file
   html = removeScriptsAndComments(html);
 
   // bun add crossorigin attribute
-  html = removeCrossorgin(html);
+  if (options?.dropCrossorigin) {
+    html = dropCrossorigin(html);
+  }
 
   // bun minify css and js but not html, so we need to minify it manually
   html = minifyHtmlSyntax(html);
@@ -55,6 +59,6 @@ function minifyHtmlSyntax(text: string): string {
 
 // it may brake scripts
 // TODO make it works only in <tag art1 crossorigin />
-function removeCrossorgin(text: string): string {
+function dropCrossorigin(text: string): string {
   return text.replaceAll(/\s+crossorigin/g, ``);
 }

@@ -6,9 +6,13 @@
 // - minify colors (to hex)
 // - minify syntax
 
+import { MinifyCssOptions } from "..";
+
 // returns preexecuted css
-export function minifyCss(css: string): string {
-  css = inlineVariables(css);
+export function minifyCss(css: string, options?: MinifyCssOptions): string {
+  if (!options || options.inlineVariables) {
+    css = inlineVariables(css);
+  }
   css = removeUnusedVariables(css);
   css = removeEmptyRoots(css);
   css = exeCalc(css);
