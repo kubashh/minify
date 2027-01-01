@@ -22,7 +22,8 @@ export function minifyHtml(html: string, options?: MinifyHtmlOptions): string {
 
 function removeScriptsAndComments(text: string): string {
   return text
-    .replaceAll(/<script\b[^>]*>\s*<\/script\s*>/gi, ``) // remove empty script
+    .replaceAll(/<script><\/script\s*>/gi, ``) // remove empty script
+    .replaceAll(/<script type="module"><\/script\s*>/gi, ``) // remove empty module script
     .replaceAll(/<!--[\s\S]*?-->/g, ``);
 }
 
